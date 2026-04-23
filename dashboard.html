@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DashBoard</title>
+    <link rel="stylesheet" href="dash.css">
+</head>
+<body>
+
+    <div class="dashboard">
+
+    <div class="list">
+        <h3>Members</h3>
+        <div id="memberList"></div>
+    </div>
+
+    <div class="profile">
+        <h3>Profile</h3>
+        <div id="profileBox">Select a member</div>
+    </div>
+
+</div>
+
+<script>
+    let members = [];
+
+let form = document.getElementById("gymForm");
+let memberList = document.getElementById("memberList");
+let profileBox = document.getElementById("profileBox");
+
+form.addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let data = new FormData(this);
+
+    let member = {
+        firstName: data.get("First Name"),
+        lastName: data.get("Last Name"),
+        email: data.get("Email"),
+        phone: data.get("Phone"),
+        age: data.get("Age"),
+        address: data.get("Address")
+    };
+
+    members.push(member);
+
+    renderList();
+
+    this.reset();
+});
+
+function renderList(){
+    memberList.innerHTML = "";
+
+    members.forEach((m, index) => {
+        let div = document.createElement("div");
+        div.className = "member-item";
+        div.innerText = m.firstName + " " + m.lastName;
+
+        div.onclick = () => {
+            showProfile(m);
+        };
+
+        memberList.appendChild(div);
+    });
+}
+
+function showProfile(m){
+    profileBox.innerHTML = `
+        <h2>${m.firstName} ${m.lastName}</h2>
+        <p>Email: ${m.email}</p>
+        <p>Phone: ${m.phone}</p>
+        <p>Age: ${m.age}</p>
+        <p>Address: ${m.address}</p>
+    `;
+}
+</script>
+    
+</body>
+</html>
